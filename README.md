@@ -11,7 +11,7 @@ On 1 June 2026 Finland replaced the more extreme of two reserve energy prices wi
 - **Reserve deliveries.** The mean cost of the ten costliest days falls by between 2.32% and 6.77% after the reform and by between 2.87% and 8.41% in the replay, under every aligned adjustment within the activation proxy.
 - **Replay check.** Which findings recur when the new formula is replayed on December 2025 to May 2026, and which differ.
 
-The dashboard shows published results only. Every value comes from the paper's replication package ([DOI 10.5281/zenodo.25239779](https://doi.org/10.5281/zenodo.25239779)).
+The dashboard shows published results only. Every value comes from the paper's replication files.
 
 ## Run it locally
 

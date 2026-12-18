@@ -3,7 +3,7 @@
 Usage:
     python scripts/export_data.py PATH_TO_REPLICATION_ROOT
 
-PATH_TO_REPLICATION_ROOT is the unpacked replication package (Zenodo DOI 10.5281/zenodo.25239779)
+PATH_TO_REPLICATION_ROOT is the unpacked replication package
 after `bash scripts/paper_replicate.sh` has run, or the author's working repository. The script only
 reads published result tables; it computes no new statistic except the per-day averages of Section 5
 (ten costliest days against the rest), which it checks against the paper.
@@ -275,8 +275,7 @@ def main(root: Path) -> None:
         "paper": {
             "title": "Redistribution and downside risk under imbalance pricing reform: Evidence from Finland",
             "author": "Mostafa Goudarzi",
-            "status": "Submitted to Energy Economics, December 2026",
-            "replication_doi": "10.5281/zenodo.25239779",
+            "status": "Working paper under review",
         },
         "national": national,
         "wind": wind,
