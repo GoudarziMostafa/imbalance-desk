@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Finland's June 2026 imbalance price change, repriced quarter-hour by quarter-hour: who pays less, who pays more, and what it means for a wind book's worst days.">
+  <title>Imbalance Desk | Finland's 2026 imbalance price change</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%232839c6%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3E%E2%87%85%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">⇅</span> Imbalance Desk</a>
+      <nav aria-label="Sections">
+        <a href="#money">Where the money moved</a>
+        <a href="#wind">Wind book</a>
+        <a href="#reserves">Reserve deliveries</a>
+        <a href="#regime">Replay check</a>
+        <a href="#about">How it was built</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="shell">
+        <p class="eyebrow">Finland · imbalance settlement · June 2026 price change</p>
+        <h1>Finland’s new imbalance price: who pays less, who pays more</h1>
+        <p class="lede">Since 1 June 2026 the Finnish imbalance price in the dominating direction is the volume-weighted mean of the automatic and manual reserve prices, not the more extreme of the two. I repriced every quarter-hour of settled imbalances under both rules to see where the money moved.</p>
+        <div id="hero-figures" class="hero-figures" aria-label="Key figures, June to November 2026"></div>
+        <p class="hero-note">June to November 2026. Positions and reserve activations held fixed; cost measured against the day-ahead price, fee included.</p>
+      </div>
+    </section>
+
+    <div class="shell">
+      <p id="load-status" role="status">Loading the data…</p>
+      <noscript><p>This page needs JavaScript. The <a href="https://doi.org/10.5281/zenodo.25239779">replication package</a> contains every result table.</p></noscript>
+
+      <div id="content" hidden>
+        <section id="money" class="block">
+          <div class="block-head">
+            <h2>Where the money moved</h2>
+            <p>Every quarter-hour, each settled long or short volume either worsens the system imbalance or helps close it. The new price cuts the bill for the first group and trims what the second group earns. The net figure hides how large both moves are.</p>
+          </div>
+          <div class="segments" id="money-period" aria-label="Period"></div>
+          <div class="split">
+            <figure class="card">
+              <figcaption class="card-title" id="waterfall-title">Change in imbalance cost, all Finnish balance responsible parties, € million</figcaption>
+              <div class="plot"><canvas id="waterfall" role="img"></canvas><div class="tip" hidden></div></div>
+            </figure>
+            <aside class="card desk" id="money-desk" aria-live="polite"></aside>
+          </div>
+          <div class="card">
+            <p class="card-title">Month by month, € million <span class="muted">(stronger colour, larger amount; click a month to show it above)</span></p>
+            <div class="table-box" id="month-grid"></div>
+            <p class="note" id="month-note"></p>
+          </div>
+          <details>
+            <summary>How it’s computed</summary>
+            <p class="note">eSett publishes the long and short imbalance volumes settled for all Finnish balance responsible parties every quarter-hour. In upward regulation the short volumes worsen the system imbalance and the long volumes help; in downward regulation it is the reverse. Each group is repriced under both rules, holding the volumes, reserve activations and day-ahead prices fixed. Cost is measured against the day-ahead price and includes the €1.15/MWh imbalance fee. June to November 2026 reprice the outcomes under the new rule with the old formula; December 2025 to May 2026 apply the new formula to activations observed under the old rule. Volumes are already netted within each party, so the results do not show how a single party fared. The 95% intervals are 7-day moving-block bootstrap intervals over days.</p>
+          </details>
+        </section>
+
+        <section id="wind" class="block alt">
+          <div class="block-head">
+            <h2>A wind book: small on average, large on the worst days</h2>
+            <p>A 100 MW wind portfolio that sells its day-ahead forecast and settles its forecast errors, with no intraday trading. Each dot is one day from June to November 2026. Days further right were the most expensive to balance under the old rule.</p>
+          </div>
+          <div class="segments" id="wind-mode" aria-label="Days to highlight"></div>
+          <div class="split">
+            <figure class="card">
+              <div class="legend">
+                <span><i class="key worst" id="mode-key"></i> <span id="mode-label">10 most expensive days</span></span>
+                <span><i class="key other"></i> Other days</span>
+              </div>
+              <div class="plot tall"><canvas id="scatter" role="img"></canvas><div class="tip" hidden></div></div>
+              <figcaption class="axis-note">Across: the day’s imbalance cost under the old rule, €. Up: the day’s saving from the new rule, €.</figcaption>
+            </figure>
+            <aside class="card desk" id="wind-desk" aria-live="polite"></aside>
+          </div>
+          <div class="card">
+            <p class="card-title">Risk view of the same book</p>
+            <div class="table-box" id="risk-table"></div>
+            <p class="note">Each rule ranks its own costliest days. The 95th percentile moved most but rests on two dates, 31 August and 13 October; leaving out any one of the ten costliest days cuts its fall to 2.99%. The mean of the costliest days is the steadier measure.</p>
+          </div>
+          <details>
+            <summary>How it’s computed</summary>
+            <p class="note">The portfolio is Finnish national wind production scaled to 100 MW, with Fingrid’s day-ahead wind forecast as its position. Daily cost is the imbalance cost against the day-ahead price, fee included. Its imbalances here leave out reserve deliveries; the next section deals with them. Intervals are 7-day moving-block bootstrap intervals over days (9,999 draws) and are conditional on the observed calendar.</p>
+          </details>
+        </section>
+
+        <section id="reserves" class="block">
+          <div class="block-head">
+            <h2>Does it hold once reserve deliveries are counted?</h2>
+            <p>If a portfolio’s assets deliver reserve energy, settlement corrects its imbalance for that energy, and public data do not show the correction. Rather than guess it, I searched over every correction in the dominating direction, capped by a public activation proxy, and report the worst and best case.</p>
+          </div>
+          <div class="segments" id="k-choice" aria-label="Number of most expensive days"></div>
+          <div class="split">
+            <figure class="card">
+              <figcaption class="card-title" id="range-title"></figcaption>
+              <div class="plot short"><canvas id="ranges" role="img"></canvas><div class="tip" hidden></div></div>
+              <div class="legend">
+                <span><i class="key band"></i> Worst case to best case</span>
+                <span><i class="key mark"></i> Without reserve deliveries</span>
+              </div>
+            </figure>
+            <aside class="card desk" id="range-desk" aria-live="polite"></aside>
+          </div>
+          <details>
+            <summary>How it’s computed</summary>
+            <p class="note">In each quarter-hour the correction may take any value from zero up to the activation proxy, independently of every other quarter-hour, and the costliest days are re-ranked under each rule. The worst and best cases are exact: after the reform an actual allocation reaches each of them, and before it one comes within 10⁻⁹ percentage point. The day counts are the fewest days that get strictly cheaper, and one allocation reaches them. The results do not cover sampling uncertainty, reserve products outside the proxy or corrections in the opposite direction.</p>
+          </details>
+        </section>
+
+        <section id="regime" class="block alt">
+          <div class="block-head">
+            <h2>Does it hold in another period? The new price replayed on December to May</h2>
+            <p>Before the reform the old price was in force, so I applied the new formula to the six months before it, with the same wind book. Winter and spring brought higher imbalance costs. Some results carry over; others do not.</p>
+          </div>
+          <div class="card">
+            <div class="table-box" id="regime-table"></div>
+          </div>
+        </section>
+
+        <section id="about" class="block">
+          <div class="block-head">
+            <h2>How it was built</h2>
+            <p>Everything runs on public data, and one command reproduces every number offline in about eight minutes.</p>
+          </div>
+          <div class="about-grid">
+            <div class="card"><h3>Data pipeline</h3><p>Quarter-hour reserve prices and volumes, imbalance prices, wind and consumption from Fingrid Open Data, and settled imbalance volumes, prices and fees from eSett Open Data. The day-ahead price derived from eSett matches ENTSO-E on all 172,320 quarter-hours from January 2022 to November 2026.</p></div>
+            <div class="card"><h3>Settlement engine</h3><p>Rebuilds both price rules from the reserve data and reproduces Fingrid’s published price differences between the rules exactly: −⁠€6.39/MWh in upward and +⁠€4.83/MWh in downward regulation, June to October 2026. Monthly national results are of similar size to the cost change Fingrid simulates.</p></div>
+            <div class="card"><h3>Risk analytics</h3><p>Splits each change into what positions against and with the system gain and lose, measures daily cost tails with block-bootstrap intervals, and computes exact worst and best cases when reserve corrections are unknown.</p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p>Based on Mostafa Goudarzi, “Redistribution and downside risk under imbalance pricing reform: Evidence from Finland”, working paper under review.</p>
+      <p class="links"><a href="https://doi.org/10.5281/zenodo.25239779">Code and data</a><a href="data.json">Data behind this page (JSON)</a><a href="https://goudarzi.me">goudarzi.me</a></p>
+      <p class="small">Data: Fingrid Open Data (Source Fingrid / data.fingrid.fi, license CC 4.0 BY) and eSett Open Data (CC0 1.0). Results hold positions fixed and show the effect of the price formula, not how market parties responded.</p>
+    </div>
+  </footer>
+</body>
+</html>
